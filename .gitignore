@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.sqlite3
+.DS_Store
+.idea/
+.vscode/
+coverage/
+*.log
+sms_backend/media/
+sms_backend/var/
+*.rar

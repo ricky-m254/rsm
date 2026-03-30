@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: sms-app
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /health/
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_ALLOW_INSECURE_DEFAULTS
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sms-postgres
+          property: connectionString
+      - key: TENANT_HEADER_NAME
+        value: X-Tenant-ID
+      - key: TENANT_REQUIRE_HEADER
+        value: "true"
+      - key: TENANT_ENFORCE_HEADER_MATCH
+        value: "true"
+      - key: TENANT_ENFORCE_HOST_MATCH
+        value: "true"
+      - key: TENANT_GUARD_API_PREFIX
+        value: /api/
+      - key: PARENT_PORTAL_ALLOW_GUARDIAN_FALLBACK
+        value: "true"
+      - key: BOOTSTRAP_DEMO_DATA
+        value: "true"
+      - key: DEMO_SCHEMA_NAME
+        value: demo_school
+      - key: DEMO_SCHOOL_NAME
+        value: Demo School
+      - key: DEMO_TENANT_DOMAIN
+        value: demo.localhost
+      - key: DEMO_ADMIN_USER
+        value: admin
+      - key: DEMO_ADMIN_PASS
+        value: admin123
+      - key: DEMO_ADMIN_EMAIL
+        value: admin@demo.school
+
+databases:
+  - name: sms-postgres
+    databaseName: sms_school_db
+    user: sms_app_user
+    plan: starter

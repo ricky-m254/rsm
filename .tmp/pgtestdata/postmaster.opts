@@ -1,0 +1,1 @@
+C:/Program Files/PostgreSQL/18/bin/postgres.exe "-D" "C:\Users\TYPING~1\Desktop\SMS-SY~1\.tmp\pgtestdata" "-p" "55432" "-c" "autovacuum=off"
